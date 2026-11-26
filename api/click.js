@@ -1,4 +1,4 @@
-// Считает клик по кнопке. Страница шлёт POST /api/click?b=vpn (или love, site).
+// Считает клик по кнопке. Страница шлёт POST /api/click?b=site.
 
 const { track, sendJson, BUTTONS } = require('./_lib');
 

@@ -95,9 +95,7 @@
     .link .sub { display: block; font-size: 13.5px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
     .link .arrow { flex: none; color: var(--muted); font-size: 20px; }
 
-    .link.vpn .icon  { background: linear-gradient(135deg, #2aabee, #1c7fd6); }
     .link.site .icon { background: linear-gradient(135deg, #fe2c55, #ff8a00); }
-    .link.love .icon { background: linear-gradient(135deg, #ff4f9a, #b44dff); }
 
     /* Подсказка сверху во встроенном браузере TikTok/Instagram */
     .inapp-hint {
@@ -182,16 +180,6 @@
     }
     @keyframes shift { to { background-position: 200% 0; } }
 
-    .link.appear { animation: appear .35s ease both; }
-    @keyframes appear { from { opacity: 0; transform: translateY(6px); } }
-
-    .badge {
-      position: absolute; top: -9px; right: 14px;
-      font-size: 11px; font-weight: 700; letter-spacing: .3px;
-      padding: 3px 8px; border-radius: 999px;
-      background: var(--accent-2); color: #fff;
-    }
-
     footer { text-align: center; color: var(--muted); font-size: 12px; opacity: .7; }
 
     @media (prefers-reduced-motion: reduce) {
@@ -213,36 +201,13 @@
            и замени <span>😎</span> на <img src="avatar.jpg" alt=""> -->
       <div class="avatar"><span>😎</span></div>
       <h1>Привет! 👋</h1>
-      <p class="bio">Тут всё, о чём я рассказываю в TikTok. Жми на нужную ссылку 👇</p>
+      <p class="bio">Тут всё, о чём я рассказываю в TikTok. Жми на ссылку 👇</p>
     </header>
 
+    <!-- Одна кнопка для всех стран. data-name="site" — так клик называется в /stats -->
     <nav class="links">
-      <a class="link vpn featured" href="https://t.me/HOV_VPN_BOT?start=ref310748940"
-         target="_blank" rel="noopener" data-name="vpn">
-        <span class="badge">ТОП</span>
-        <span class="icon">🛡️</span>
-        <span class="text">
-          <span class="title">VPN, которым пользуюсь я</span>
-          <span class="sub">Быстрый VPN прямо в Telegram</span>
-        </span>
-        <span class="arrow">›</span>
-      </a>
-
-      <a class="link love" href="https://t.me/gimernibot?start=p_artem"
-         target="_blank" rel="noopener" data-name="love">
-        <span class="icon">💘</span>
-        <span class="text">
-          <span class="title">Знакомства в Telegram</span>
-          <span class="sub">Тут я нашла свою любовь ❤️</span>
-        </span>
-        <span class="arrow">›</span>
-      </a>
-    </nav>
-
-    <!-- Кнопка сайта. Показывается только посетителям из Беларуси, России, Украины и Узбекистана,
-         у каждой страны своя ссылка: их отдаёт /api/links (меняются в api/links.js) -->
-    <template id="tpl-site">
-      <a class="link site appear" target="_blank" rel="noopener" data-name="site">
+      <a class="link site featured" href="https://lkhe.pro/a03624"
+         target="_blank" rel="noopener" data-name="site">
         <span class="icon">🎮</span>
         <span class="text">
           <span class="title">Мой любимый сайт</span>
@@ -250,7 +215,7 @@
         </span>
         <span class="arrow">›</span>
       </a>
-    </template>
+    </nav>
 
     <footer>© <span id="y"></span></footer>
   </main>
@@ -380,16 +345,8 @@
       }
     });
 
-    // Кнопка сайта только для BY, RU, UA и UZ: сервер отдаёт ссылку под страну посетителя
-    fetch('/api/links', { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : {}; })
-      .then(function (data) {
-        if (!data || !data.site) return;
-        var node = document.getElementById('tpl-site').content.firstElementChild.cloneNode(true);
-        node.href = data.site;
-        document.querySelector('.links').appendChild(node);
-      })
-      .catch(function () { /* нет API (например, файл открыт локально) — просто не показываем */ });
+    // Засчитываем заход на страницу (для /stats)
+    try { fetch('/api/view', { method: 'POST', keepalive: true }).catch(function () {}); } catch (err) {}
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
